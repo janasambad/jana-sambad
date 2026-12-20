@@ -58,6 +58,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
       <option value="citizen">Public Citizen</option>
     </select>
     <button id="installBtn" hidden>Install app</button>
+    <button id="acctBtn" hidden></button>
     <button id="langBtn" aria-label="Language">नेपाली</button>
     <button id="themeBtn" aria-label="Theme">Dark</button>
   </div>
@@ -221,6 +222,10 @@ h2.pg{font-size:clamp(26px,3vw,36px);margin:4px 0 6px}
 .msg{padding:10px 12px;border-radius:12px;background:var(--soft);max-width:88%;font-size:15px}
 .msg small{display:block;color:var(--mute);font-size:12px;margin-bottom:2px}
 .msg.m{margin-inline-start:auto;background:color-mix(in srgb,var(--brand) 14%,var(--panel))}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;font-weight:700}
+.modal .acct{max-width:460px}
+@media(max-width:860px){.fab{position:fixed;inset-inline-end:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25;border-radius:99px;box-shadow:0 8px 22px #0005;min-height:52px;background:var(--acc);color:#fff}}
+@media(max-width:600px){#liveTxt{display:none}.tb{gap:6px}}
 pre{background:var(--soft);padding:14px;border-radius:10px;font-size:13px}
 </style>
 
@@ -291,6 +296,16 @@ const T={en:{
  h_lead:'Facing a problem at a hospital, Malpot (land revenue) office or any public office? Say where it is, choose the committee member you want help from, and tag anyone else who should know. They get it instantly in the app and the office software.',
  h_office:'Which office?',h_officeName:'Office name / department',h_where:'Where is the problem? (municipality)',h_desc:'What is the problem?',h_urgency:'Urgency',u_normal:'Normal',u_urgent:'Urgent',u_emergency:'Emergency',
  h_to:'Send to (committee member)',h_tag:'Tag people',h_tagNote:'(they get notified too)',h_send:'Send message',h_sentTo:'Message sent to',h_tagged:'Tagged',h_replyFrom:'Reply from',
+ acct:'Account',logout:'Log out',loggedOut:'Logged out',username:'Username',password:'Password',userNote:'(small letters, numbers)',pwNote:'(at least 6 characters)',
+ tab_login:'Log in',tab_signup:'Create account',tab_pin:'Admin PIN',noAcct:'No account yet?',badLogin:'Wrong username or password',welcome:'Welcome',
+ accType:'Account type',at_citizen:'Citizen / volunteer (use right away)',at_member:'Committee member (needs admin approval)',committee:'Committee',wantRole:'Role in committee',memNote:'Note for the admin (optional)',
+ memInfo:'Until the admin approves, you can use the app as a citizen. After approval you get committee access automatically.',
+ pendingNote:'Your committee membership is waiting for admin approval. You can use the app as a citizen meanwhile.',approvedNote:'Your committee account was approved',rejectedNote:'Your committee membership request was not approved.',
+ changePw:'Change password',oldPw:'Current password',newPw:'New password',acctDemo:'Accounts work on the live server version.',
+ users:'Users & approvals',usersLead:'Approve committee members, change access, disable accounts or reset passwords.',pendingReq:'Waiting for approval',noPending:'No pending requests',allUsers:'All accounts',access:'Access',reject:'Reject',resetPw:'Reset password',status_active:'Active',status_disabled:'Disabled',newSignup:'New committee member request',
+ review:'Waiting for review',sendReview:'Send for review',reviewNote:'The admin will review and publish your article.',loginToWrite:'Log in or create an account to write a suggestion article.',
+ installT:'Install the app',installed:'App installed',inA1:'Open this link in Chrome.',inA2:'Tap ⋮ (top right) → “Install app” or “Add to Home screen”.',inA3:'Tap Install. The Jana Sambad icon appears on your home screen.',
+ inI1:'Open this link in Safari (not Chrome).',inI2:'Tap the Share button (square with arrow).',inI3:'Choose “Add to Home Screen” → Add.',inNote:'Already installed? Open it from the home screen icon.',
  offline:'Offline',login:'Log in',pinLead:'Enter the PIN given by the platform admin.',pinBad:'Wrong PIN, try again.',install:'Install app',srv:'Server data',srvNote:'The live server database is shared by every phone and computer. Load sample data once to try it out, or start adding real committees and members.',loadSample:'Load sample data to server',h_noMem:'No committee members are registered for this area yet.',h_rep:'Write a reply',empty:'No submissions yet. They appear here live as citizens send them.',
  h_my:'My messages',h_none:'No messages yet',h_inbox:'Help requests inbox',h_from:'From',h_conv:'Conversation',h_reply:'Reply',
 },ne:{
@@ -339,6 +354,16 @@ const T={en:{
  h_lead:'अस्पताल, मालपोत वा कुनै सरकारी कार्यालयमा समस्या पर्‍यो? कहाँ हो भन्नुहोस्, कुन समिति सदस्यसँग सहयोग चाहिएको हो छान्नुहोस्, र थाहा पाउनुपर्ने अरूलाई ट्याग गर्नुहोस्। एप र सफ्टवेयरमा तुरुन्त पुग्छ।',
  h_office:'कुन कार्यालय?',h_officeName:'कार्यालयको नाम / शाखा',h_where:'समस्या कहाँ हो? (पालिका)',h_desc:'के समस्या हो?',h_urgency:'तत्कालता',u_normal:'सामान्य',u_urgent:'छिटो',u_emergency:'आपतकालीन',
  h_to:'कसलाई पठाउने (समिति सदस्य)',h_tag:'ट्याग गर्नुहोस्',h_tagNote:'(उहाँहरूलाई पनि सूचना जान्छ)',h_send:'सन्देश पठाउनुहोस्',h_sentTo:'सन्देश पठाइयो:',h_tagged:'ट्याग गरिएका',h_replyFrom:'जवाफ आयो:',
+ acct:'खाता',logout:'लगआउट',loggedOut:'लगआउट भयो',username:'प्रयोगकर्ता नाम (username)',password:'पासवर्ड',userNote:'(सानो अंग्रेजी अक्षर, अंक)',pwNote:'(कम्तीमा ६ अक्षर)',
+ tab_login:'लगइन',tab_signup:'खाता खोल्नुहोस्',tab_pin:'एडमिन PIN',noAcct:'खाता छैन?',badLogin:'username वा पासवर्ड मिलेन',welcome:'स्वागत छ',
+ accType:'खाताको प्रकार',at_citizen:'नागरिक / स्वयंसेवक (तुरुन्त चल्छ)',at_member:'समिति सदस्य (एडमिनको स्वीकृति चाहिन्छ)',committee:'समिति',wantRole:'समितिमा पद',memNote:'एडमिनलाई सन्देश (ऐच्छिक)',
+ memInfo:'एडमिनले स्वीकृत नगरेसम्म नागरिकको रूपमा चलाउन सक्नुहुन्छ। स्वीकृत भएपछि समितिको पहुँच आफैं खुल्छ।',
+ pendingNote:'तपाईंको समिति सदस्यता एडमिनको स्वीकृतिको पर्खाइमा छ। तबसम्म नागरिकको रूपमा चलाउन सक्नुहुन्छ।',approvedNote:'तपाईंको समिति खाता स्वीकृत भयो',rejectedNote:'तपाईंको समिति सदस्यता अनुरोध स्वीकृत भएन।',
+ changePw:'पासवर्ड बदल्नुहोस्',oldPw:'हालको पासवर्ड',newPw:'नयाँ पासवर्ड',acctDemo:'खाता सुविधा सर्भर संस्करणमा मात्र चल्छ।',
+ users:'प्रयोगकर्ता र स्वीकृति',usersLead:'समिति सदस्य स्वीकृत गर्नुहोस्, पहुँच बदल्नुहोस्, खाता बन्द गर्नुहोस् वा पासवर्ड रिसेट गर्नुहोस्।',pendingReq:'स्वीकृतिको पर्खाइमा',noPending:'कुनै अनुरोध बाँकी छैन',allUsers:'सबै खाता',access:'पहुँच',reject:'अस्वीकार',resetPw:'पासवर्ड रिसेट',status_active:'सक्रिय',status_disabled:'बन्द',newSignup:'नयाँ समिति सदस्य अनुरोध',
+ review:'समीक्षामा',sendReview:'समीक्षाका लागि पठाउनुहोस्',reviewNote:'एडमिनले हेरेर तपाईंको लेख प्रकाशित गर्नुहुन्छ।',loginToWrite:'सुझाव लेख लेख्न लगइन गर्नुहोस् वा खाता खोल्नुहोस्।',
+ installT:'एप इन्स्टल गर्नुहोस्',installed:'एप इन्स्टल भयो',inA1:'यो लिङ्क Chrome मा खोल्नुहोस्।',inA2:'माथि दायाँ ⋮ थिच्नुहोस् → “Install app” वा “Add to Home screen”।',inA3:'Install थिच्नुहोस्। होम स्क्रिनमा जन संवादको आइकन आउँछ।',
+ inI1:'यो लिङ्क Safari मा खोल्नुहोस् (Chrome होइन)।',inI2:'Share बटन (तीर भएको कोठा) थिच्नुहोस्।',inI3:'“Add to Home Screen” → Add थिच्नुहोस्।',inNote:'इन्स्टल भइसकेको छ भने होम स्क्रिनको आइकनबाट खोल्नुहोस्।',
  offline:'अफलाइन',login:'लगइन',pinLead:'प्लेटफर्म एडमिनले दिएको PIN हाल्नुहोस्।',pinBad:'PIN मिलेन, फेरि प्रयास गर्नुहोस्।',install:'एप इन्स्टल',srv:'सर्भर डाटा',srvNote:'सर्भरको डाटा सबै फोन र कम्प्युटरमा एउटै हुन्छ। परीक्षणका लागि एक पटक नमुना डाटा हाल्नुहोस्, वा वास्तविक समिति र सदस्य थप्न सुरु गर्नुहोस्।',loadSample:'नमुना डाटा सर्भरमा हाल्नुहोस्',h_noMem:'यस क्षेत्रमा अहिलेसम्म समिति सदस्य दर्ता छैनन्।',h_rep:'जवाफ लेख्नुहोस्',empty:'अहिलेसम्म प्रविष्टि छैन। नागरिकले पठाएपछि यहाँ प्रत्यक्ष देखिन्छ।',
  h_my:'मेरा सन्देशहरू',h_none:'अहिलेसम्म सन्देश छैन',h_inbox:'सहायता अनुरोधहरू',h_from:'पठाउने',h_conv:'कुराकानी',h_reply:'जवाफ',
 }};
@@ -427,12 +452,12 @@ function merge(items,quiet){
 async function pull(){
  const full=LAST===0;const r=await api('sync?since='+Math.max(0,LAST-3000));LAST=r.now;let c=merge(r.items,full);
  const keys=LS.get('mykeys')||{};const pairs=Object.entries(keys).slice(-40).map(([i,k])=>i+':'+k).join(',');
- if(pairs){const m=await api('mine?pairs='+encodeURIComponent(pairs));c+=merge(m.items.map(d=>({coll:'help',id:d.id,data:d})),full)}
+ if(pairs||ME?.id){const m=await api('mine?pairs='+encodeURIComponent(pairs));c+=merge(m.items.map(d=>({coll:'help',id:d.id,data:d})),full)}
  return c;
 }
 const busy=()=>{const a=document.activeElement;return !!(document.querySelector('.modal')||(a&&a.closest&&a.closest('#main')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))};
 let pending=false;
-async function poll(){if(!ui.live||document.hidden)return;try{const c=await pull();setNet(true);if((c||pending)){if(busy())pending=true;else{pending=false;update?.(true)}}}catch(e){setNet(false)}}
+async function poll(){if(!ui.live||document.hidden)return;if(++meTick%8===0)refreshMe();try{const c=await pull();setNet(true);if((c||pending)){if(busy())pending=true;else{pending=false;update?.(true)}}}catch(e){setNet(false)}}
 function setNet(ok){$('#liveTxt').textContent=ok?(ui.live?t('live'):t('paused')):t('offline');$('#liveBtn').classList.toggle('off',!ok||!ui.live)}
 function login(want){return new Promise(res=>{
  const m=document.createElement('div');m.className='modal';
@@ -532,7 +557,7 @@ const ICON={
 };
 const MODULES=[];
 const registerModule=m=>{MODULES.push(m);MODULES.sort((a,b)=>a.order-b.order)};
-const visible=m=>m.roles.includes(ui.role)&&!DB.off.includes(m.id);
+const visible=m=>m.roles.includes(ui.role)&&!DB.off.includes(m.id)&&(!m.apiOnly||API);
 
 registerModule({id:'dashboard',group:'g_core',icon:'dash',order:10,roles:['superadmin','lead'],render:renderDash});
 registerModule({id:'inbox',group:'g_core',icon:'inbox',order:20,roles:['superadmin','lead'],render:renderInbox});
@@ -542,12 +567,13 @@ registerModule({id:'join',group:'g_social',icon:'join',order:55,roles:['superadm
 registerModule({id:'articles',group:'g_core',icon:'art',order:40,roles:['superadmin','lead','donor','citizen'],render:renderArticles});
 registerModule({id:'blood',group:'g_social',icon:'drop',order:50,roles:['superadmin','lead','donor','citizen'],render:renderBlood});
 registerModule({id:'committees',group:'g_social',icon:'team',order:60,roles:['superadmin','lead'],render:renderCommittees});
+registerModule({id:'users',group:'g_admin',icon:'team',order:85,apiOnly:true,roles:['superadmin'],render:renderUsers});
 registerModule({id:'modules',group:'g_admin',icon:'mods',order:90,core:true,roles:['superadmin'],render:renderModules});
 
 function renderNav(){
  let g='',h='';
  for(const m of MODULES.filter(visible)){if(m.group!==g){g=m.group;h+=`<div class="grp">${esc(t(g))}</div>`}
-  h+=`<a href="#${m.id}"${ui.view===m.id?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[m.icon]}</svg>${esc(t(m.id))}</a>`}
+  h+=`<a href="#${m.id}"${ui.view===m.id?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[m.icon]}</svg>${esc(t(m.id))}${m.id==='users'&&pendCount>0?` <span class="badge">${nd(pendCount)}</span>`:''}</a>`}
  $('#nav').innerHTML=h+`<p class="sample">${esc(t('sample'))}</p>`;
 }
 function go(){
@@ -557,7 +583,7 @@ function go(){
  Object.values(charts).forEach(c=>c.destroy());charts={};update=null;
  renderNav();
  const m=MODULES.find(m=>m.id===ui.view);
- $('#main').innerHTML='';m.render($('#main'));snap();
+ const mn=$('#main');mn.onclick=mn.onchange=mn.onsubmit=null;mn.innerHTML='';m.render(mn);snap();
 }
 function chrome(){
  $('#appName').textContent=t('appName');$('#appTag').textContent=t('appTag');
@@ -565,6 +591,9 @@ function chrome(){
  $('#langBtn').textContent=lang==='en'?'नेपाली':'English';
  $('#themeBtn').textContent=isDark()?t('theme_light'):t('theme_dark');
  $$('#roleSel option').forEach(o=>o.textContent=t('ro_'+o.value));$('#roleSel').value=ui.role;
+ $('#roleSel').hidden=API;$('#acctBtn').hidden=!API;
+ $('#acctBtn').innerHTML=ME?`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7z" fill="currentColor"/></svg> ${esc(ME.name.split(' ')[0])}`:esc(t('login'));
+ $('#installBtn').hidden=!API||isStandalone();$('#installBtn').textContent='📲 '+t('install');
  R.lang=lang;
 }
 const isDark=()=>R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
@@ -700,7 +729,7 @@ function renderSubmit(el){
    <label class="fl">${t('details')}<textarea id="s-desc" required minlength="10"></textarea></label>
    <label class="fl">${t('photo')}<input id="s-file" type="file" accept="image/*,application/pdf"></label><div class="prev" id="prev"></div>
    <label class="switch">${t('anonToggle')}<input type="checkbox" id="s-anon"></label>
-   <div id="who"><label class="fl">${t('name')}<input id="s-name" autocomplete="name"></label><label class="fl" style="margin-top:12px">${t('phone')}<input id="s-phone" type="tel" inputmode="tel" autocomplete="tel"></label></div>
+   <div id="who"><label class="fl">${t('name')}<input id="s-name" autocomplete="name" value="${esc(ME?.name||'')}"></label><label class="fl" style="margin-top:12px">${t('phone')}<input id="s-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(ME?.phone||'')}"></label></div>
    <p class="note" id="err" role="alert"></p>
    <button class="btn red" type="submit">${t('send')}</button></form>`;
   const fill=()=>{
@@ -734,13 +763,13 @@ function renderSubmit(el){
 
 /* ---------- ARTICLES ---------- */
 function renderArticles(el){
- const can=['superadmin','lead'].includes(ui.role);
- el.innerHTML=`<div class="row" style="justify-content:space-between"><h2 class="pg">${t('articles')}</h2>${can?`<button class="btn" id="newArt">${t('art_new')}</button>`:''}</div>
+ const can=['superadmin','lead'].includes(ui.role);const mine=a=>ME?.id&&a.authorUid===ME.id;
+ el.innerHTML=`<div class="row" style="justify-content:space-between"><h2 class="pg">${t('articles')}</h2><button class="btn fab" id="newArt"><span aria-hidden="true">✎</span> ${t('art_new')}</button></div>
  ${can?`<div class="gridA"><div class="card"><h3>${t('art_views')}</h3><div style="position:relative;height:300px"><canvas id="cArt"></canvas></div></div><div class="card"><h3>${t('art_sent')}</h3><div class="row note" style="margin-bottom:10px">${['support','neutral','oppose'].map((k,i)=>`<span class="row" style="gap:6px"><span class="sw" style="background:${['var(--s6)','var(--s8)','var(--s2)'][i]}"></span>${t(k)}</span>`).join('')}</div><div class="bars" id="sent"></div></div></div>`:''}
  <div class="grid3" id="arts"></div>`;
  const draw=()=>{
-  const list=DB.articles.filter(a=>can||a.status==='published');
-  $('#arts').innerHTML=list.map(a=>{const c=a.comments.length;return`<button class="art" data-a="${a.id}"><span class="row"><span class="tag">${esc(topicName(a.topic))}</span>${a.status==='draft'?`<span class="tag new">${t('drafts')}</span>`:''}</span><h4>${esc(L(a.title))}</h4><span class="meta"><span>${t('by')} ${esc(a.author)}</span><span>${dt(a.ts)}</span></span><span class="meta"><span>${N(a.views)} ${t('views')}</span><span>${N(a.sent.support)} ${t('supports')}</span><span>${N(c)} ${t('comments')}</span></span></button>`}).join('');
+  const list=DB.articles.filter(a=>can||a.status==='published'||mine(a));
+  $('#arts').innerHTML=list.map(a=>{const c=a.comments.length;return`<button class="art" data-a="${a.id}"><span class="row"><span class="tag">${esc(topicName(a.topic))}</span>${a.status==='draft'?`<span class="tag new">${t('drafts')}</span>`:''}${a.status==='review'?`<span class="tag new">${t('review')}</span>`:''}</span><h4>${esc(L(a.title))}</h4><span class="meta"><span>${t('by')} ${esc(a.author)}</span><span>${dt(a.ts)}</span></span><span class="meta"><span>${N(a.views)} ${t('views')}</span><span>${N(a.sent.support)} ${t('supports')}</span><span>${N(c)} ${t('comments')}</span></span></button>`}).join('');
   if(!can)return;
   const pub=DB.articles.filter(a=>a.status==='published');
   const short=a=>{const s=L(a.title);return s.length>34?s.slice(0,32)+'…':s};
@@ -753,27 +782,27 @@ function renderArticles(el){
   const m=document.createElement('div');m.className='modal';m.innerHTML=`<div role="dialog" aria-modal="true"><div class="row" style="justify-content:space-between"><span class="tag">${esc(topicName(a.topic))}</span><button class="btn ghost sm" data-x>${t('close')}</button></div>
   <h2 style="font-size:28px;margin:12px 0">${esc(L(a.title))}</h2><p class="meta"><span>${t('by')} ${esc(a.author)}</span><span>${dt(a.ts)}</span><span>${N(a.views)} ${t('views')}</span></p><p>${esc(L(a.body))}</p>
   <div class="row">${['support','neutral','oppose'].map(k=>`<button class="btn ${k==='support'?'':'ghost'} sm" data-r="${k}">${t(k)} · ${N(a.sent[k])}</button>`).join('')}</div>
-  ${can?`<div class="row" style="margin-top:12px"><button class="btn ghost sm" data-edit>✎ ${t('title')}/${t('body')}</button></div>`:''}
+  ${can||(mine(a)&&a.status!=='published')?`<div class="row" style="margin-top:12px"><button class="btn ghost sm" data-edit>✎ ${t('title')}/${t('body')}</button></div>`:''}
   <h3 style="margin:20px 0 8px;font-size:17px">${t('comments')} (${N(a.comments.length)})</h3><ul class="feed">${a.comments.map(c=>`<li>${esc(c.text)}<br><small>${esc(c.who)} · ${t(c.s)}</small></li>`).join('')}</ul>
   <form class="row" style="margin-top:10px" data-c><input id="cm-text" aria-label="${t('yourComment')}" placeholder="${t('yourComment')}" style="flex:3 1 200px"><select id="cm-s" style="flex:1 1 110px" aria-label="${t('art_sent')}">${['support','neutral','oppose'].map(k=>opt(k,t(k),'support')).join('')}</select><button class="btn sm">${t('addComment')}</button></form></div>`;
   document.body.append(m);$('[data-x]',m).focus();
   const close=()=>{m.remove();draw();put('articles',a)};
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))close();const r=e.target.closest('[data-r]');if(r){a.sent[r.dataset.r]++;r.textContent=t(r.dataset.r)+' · '+N(a.sent[r.dataset.r])}if(e.target.closest('[data-edit]')){m.remove();editor(a)}});
   m.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  $('[data-c]',m).onsubmit=e=>{e.preventDefault();const v=$('#cm-text',m).value.trim();if(!v)return;a.comments.push({who:ui.role==='citizen'?'Citizen':'Admin',text:v,s:$('#cm-s',m).value});a.sent[$('#cm-s',m).value]++;m.remove();reader(a);a.views--};
+  $('[data-c]',m).onsubmit=e=>{e.preventDefault();const v=$('#cm-text',m).value.trim();if(!v)return;a.comments.push({who:ME?.name||(ui.role==='citizen'?'Citizen':'Admin'),text:v,s:$('#cm-s',m).value});a.sent[$('#cm-s',m).value]++;m.remove();reader(a);a.views--};
  };
- const editor=a=>{const isNew=!a;a=a||{id:'a'+Date.now(),title:{en:'',ne:''},body:{en:'',ne:''},topic:'roads',author:t('ro_'+ui.role),ts:Date.now(),status:'draft',views:0,sent:{support:0,neutral:0,oppose:0},comments:[]};
+ const editor=a=>{if(API&&!ME){acctModal('login',t('loginToWrite'));return}const isNew=!a;a=a||{id:API?newId('A'):'a'+Date.now(),title:{en:'',ne:''},body:{en:'',ne:''},topic:'roads',author:ME?.name||t('ro_'+ui.role),authorUid:ME?.id||'',ts:Date.now(),status:'draft',views:0,sent:{support:0,neutral:0,oppose:0},comments:[]};
   const m=document.createElement('div');m.className='modal';m.innerHTML=`<div role="dialog" aria-modal="true"><h2 style="font-size:24px;margin-bottom:14px">${t('art_new')}</h2><form style="display:grid;gap:10px">
   <label class="fl">${t('title')} (English)<input id="ed-ten" value="${esc(a.title.en)}"></label><label class="fl">${t('title')} (नेपाली)<input id="ed-tne" value="${esc(a.title.ne)}"></label>
   <label class="fl">${t('topic')}<select id="ed-tp">${TOPICS.map(x=>opt(x.id,L(x),a.topic)).join('')}</select></label>
   <label class="fl">${t('body')} (English)<textarea id="ed-ben">${esc(a.body.en)}</textarea></label><label class="fl">${t('body')} (नेपाली)<textarea id="ed-bne">${esc(a.body.ne)}</textarea></label>
-  <div class="row"><button class="btn red" value="published">${t('publish')}</button><button class="btn ghost" value="draft">${t('draft')}</button><button class="btn ghost" type="button" data-x>${t('close')}</button></div></form></div>`;
+  ${can?'':`<p class="note">${t('reviewNote')}</p>`}<div class="row">${can?`<button class="btn red" value="published">${t('publish')}</button><button class="btn ghost" value="draft">${t('draft')}</button>`:`<button class="btn red" value="review">${t('sendReview')}</button>`}<button class="btn ghost" type="button" data-x>${t('close')}</button></div></form></div>`;
   document.body.append(m);$('#ed-ten').focus();
   $('[data-x]',m).onclick=()=>m.remove();
   $('form',m).onsubmit=e=>{e.preventDefault();const st=e.submitter?.value||'draft';a.title={en:$('#ed-ten').value.trim(),ne:$('#ed-tne').value.trim()};if(!a.title.en&&!a.title.ne){$('#ed-ten').focus();return}
-   a.body={en:$('#ed-ben').value.trim(),ne:$('#ed-bne').value.trim()};a.topic=$('#ed-tp').value;if(a.status!=='published'&&st==='published')a.ts=Date.now();a.status=st;if(isNew)DB.articles.unshift(a);m.remove();toast(esc(L(a.title))+' · '+t(st==='published'?'published':'saved'));draw();put('articles',a)};
+   a.body={en:$('#ed-ben').value.trim(),ne:$('#ed-bne').value.trim()};a.topic=$('#ed-tp').value;if(a.status!=='published'&&st==='published')a.ts=Date.now();a.status=st;if(isNew)DB.articles.unshift(a);m.remove();toast(esc(L(a.title))+' · '+t(st==='published'?'published':st==='review'?'review':'saved'));draw();put('articles',a)};
  };
- el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)reader(DB.articles.find(a=>a.id===b.dataset.a));if(e.target.closest('#newArt'))editor(null)});
+ el.onclick=(e=>{const b=e.target.closest('[data-a]');if(b)reader(DB.articles.find(a=>a.id===b.dataset.a));if(e.target.closest('#newArt'))editor(null)});
  draw();
 }
 
@@ -958,7 +987,7 @@ function renderHelp(el){
    <label class="fl">${t('h_to')}<select id="h-to"></select></label>
    <div class="fl">${t('h_tag')} <span class="note">${t('h_tagNote')}</span><div class="chips" id="h-tags"></div></div>
    <label class="switch">${t('anonToggle')}<input type="checkbox" id="h-anon"></label>
-   <div id="h-who" style="display:grid;gap:12px"><label class="fl">${t('name')}<input id="h-name" autocomplete="name"></label><label class="fl">${t('phone')}<input id="h-phone" type="tel" inputmode="tel" autocomplete="tel"></label></div>
+   <div id="h-who" style="display:grid;gap:12px"><label class="fl">${t('name')}<input id="h-name" autocomplete="name" value="${esc(ME?.name||'')}"></label><label class="fl">${t('phone')}<input id="h-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(ME?.phone||'')}"></label></div>
    <p class="note" id="h-err" role="alert"></p><button class="btn red">${t('h_send')}</button></form>`;
   const people=()=>{
    $('#h-w').innerHTML=Array.from({length:PK[hs.palika].wards},(_,i)=>opt(i+1,nd(i+1),hs.ward)).join('');
@@ -991,7 +1020,7 @@ function renderHelp(el){
  const thread=r=>`<div class="thread"><div class="msg c"><small>${r.anon?t('anon'):esc(r.name)} · ${esc(ago(r.ts))}</small>${esc(r.desc)}</div>${r.thread.map(x=>`<div class="msg ${x.side}"><small>${esc(x.who)}${x.role?' · '+t('r_'+x.role):''} · ${esc(ago(x.ts))}</small>${esc(x.text)}</div>`).join('')}</div>`;
  const head=r=>`<span class="row" style="gap:6px"><span class="tag ${r.urg==='normal'?'':'complaint'}">${t('u_'+r.urg)}</span><span class="tag ${r.status==='resolved'?'resolved':r.status==='new'?'new':''}">${tl(r.status)}</span><b>${esc(r.id)}</b></span>`;
  const side=()=>{
-  if(!staff){const mine=DB.help.filter(r=>(ui.myHelp||[]).includes(r.id));
+  if(!staff){const mine=DB.help.filter(r=>(ui.myHelp||[]).includes(r.id)||(ME?.id&&r.uid===ME.id));
    $('#hSide').innerHTML=`<div class="card"><h3>${t('h_my')}</h3>${mine.length?mine.map(r=>`<div style="border-top:1px solid var(--line);padding:12px 0">${head(r)}<p style="margin:6px 0"><b>${esc(L(OFFICES.find(o=>o.id===r.office)))}</b>${r.officeName?' · '+esc(r.officeName):''}<br><small class="note">${t('h_to')}: ${esc(memLabel(r.to))}</small></p>${thread(r)}<form class="row" data-rep="${r.id}" style="margin-top:8px"><input aria-label="${t('h_rep')}" placeholder="${t('h_rep')}…" style="flex:3 1 180px"><button class="btn sm">${t('h_reply')}</button></form></div>`).join(''):`<p class="note">${t('h_none')}</p>`}</div>`;
    $('#hSide').onsubmit=e=>{const f=e.target.closest('[data-rep]');if(!f)return;e.preventDefault();const v=$('input',f).value.trim();if(!v)return;const r=DB.help.find(x=>x.id===f.dataset.rep);r.thread.push({who:r.anon?t('anon'):r.name,text:v,ts:Date.now(),side:'c'});put('help',r);side()};return}
   const all=DB.help.filter(r=>ui.role!=='lead'||r.palika===LEAD_PALIKA);
@@ -1018,6 +1047,116 @@ function renderHelp(el){
  form();side();update=side;
 }
 
+/* ---------- ACCOUNTS: sign up, log in, approvals ---------- */
+let ME=null,pendCount=-1,meTick=0;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function modal(html,cls=''){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div role="dialog" aria-modal="true" class="${cls}">${html}</div>`;document.body.append(m);m.addEventListener('keydown',e=>{if(e.key==='Escape')m.remove()});m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove()});return m}
+async function setSession(r){
+ TOKEN=r.token;ME=r.me;LS.set('auth',{token:r.token,exp:r.exp,me:r.me});
+ ui.role=['superadmin','lead'].includes(ME.role)?ME.role:'citizen';LEAD_PALIKA=ME.palika||'kmc';
+ LAST=0;DB=emptyDB();await pull().catch(()=>{});chrome();go();
+}
+async function logout(){TOKEN='';ME=null;LS.set('auth',null);ui.role='citizen';LAST=0;DB=emptyDB();await pull().catch(()=>{});chrome();go();toast(t('loggedOut'))}
+function committeeOpts(pid,sel){const p=PK[pid];if(!p)return'';const cs=DB.committees.filter(c=>c.palika===pid||(c.level==='constituency'&&p.cons.some(n=>c.cons===p.dist+'-'+n)));return cs.map(c=>opt(c.id,L(c.name),sel)).join('')}
+function acctModal(tab='login',msg=''){
+ if(!API){toast(t('acctDemo'));return}
+ if(ME){
+  const rq=ME.request;
+  const m=modal(`<div class="row" style="justify-content:space-between"><h2 style="font-size:24px">${esc(ME.name)}</h2><button class="btn ghost sm" data-x>${t('close')}</button></div>
+   <p class="note" style="margin:4px 0 12px">${ME.id?'@'+esc(ME.id)+' · ':''}${t('ro_'+(ME.role==='citizen'?'citizen':ME.role))}${ME.palika&&PK[ME.palika]?' · '+esc(L(PK[ME.palika])):''}</p>
+   ${rq&&rq.status==='pending'?`<p class="card" style="padding:12px;border-color:var(--warn)">${t('pendingNote')}</p>`:''}
+   ${rq&&rq.status==='rejected'?`<p class="card" style="padding:12px">${t('rejectedNote')}</p>`:''}
+   ${ME.id?`<details style="margin-top:12px"><summary><b>${t('changePw')}</b></summary><form id="pwf" style="display:grid;gap:10px;margin-top:8px"><label class="fl">${t('oldPw')}<input id="pw-old" type="password" autocomplete="current-password"></label><label class="fl">${t('newPw')}<input id="pw-new" type="password" autocomplete="new-password" minlength="6"></label><p class="note" id="pw-err" role="alert"></p><button class="btn sm">${t('save')}</button></form></details>`:''}
+   <div class="row" style="margin-top:18px"><button class="btn red" id="logoutBtn">${t('logout')}</button></div>`,'acct');
+  $('#logoutBtn',m).onclick=()=>{m.remove();logout()};
+  const pf=$('#pwf',m);if(pf)pf.onsubmit=async e=>{e.preventDefault();try{await api('password',{old:$('#pw-old',m).value,new:$('#pw-new',m).value});toast(t('saved'));m.remove()}catch(err){$('#pw-err',m).textContent=err.message.replace(/^\d+ /,'')}};
+  return;
+ }
+ const tabs=['login','signup','pin'];
+ const m=modal(`<div class="row" style="justify-content:space-between"><h2 style="font-size:24px">${t('acct')}</h2><button class="btn ghost sm" data-x>${t('close')}</button></div>
+  ${msg?`<p class="note" style="margin:6px 0 0">${esc(msg)}</p>`:''}
+  <div class="chips" style="margin:14px 0" role="tablist">${tabs.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${t('tab_'+k)}</button>`).join('')}</div>
+  <div id="acctBody"></div>`,'acct');
+ const show=k=>{tab=k;$$('[data-tab]',m).forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));const B=$('#acctBody',m);
+  const err=`<p class="note" id="a-err" role="alert" style="color:var(--acc)"></p>`;
+  if(k==='login')B.innerHTML=`<form id="af" style="display:grid;gap:10px"><label class="fl">${t('username')}<input id="a-u" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label class="fl">${t('password')}<input id="a-p" type="password" autocomplete="current-password"></label>${err}<button class="btn">${t('login')}</button><p class="note">${t('noAcct')} <a href="#" data-go="signup" style="color:var(--brand)">${t('tab_signup')}</a></p></form>`;
+  if(k==='pin')B.innerHTML=`<form id="af" style="display:grid;gap:10px"><p class="note">${t('pinLead')}</p><label class="fl">PIN<input id="a-pin" type="password" inputmode="numeric" autocomplete="off"></label>${err}<button class="btn">${t('login')}</button></form>`;
+  if(k==='signup'){B.innerHTML=`<form id="af" style="display:grid;gap:10px" novalidate>
+   <label class="fl">${t('name')}<input id="a-n" autocomplete="name"></label>
+   <label class="fl">${t('username')} <span class="note">${t('userNote')}</span><input id="a-u" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+   <label class="fl">${t('password')} <span class="note">${t('pwNote')}</span><input id="a-p" type="password" autocomplete="new-password"></label>
+   <label class="fl">${t('phone')}<input id="a-ph" type="tel" inputmode="tel" autocomplete="tel"></label>
+   <div class="fl">${t('accType')}<div class="seg" style="grid-template-columns:minmax(0,1fr)"><label><input type="radio" name="at" value="citizen" checked>${t('at_citizen')}</label><label><input type="radio" name="at" value="member">${t('at_member')}</label></div></div>
+   <div id="a-mem" hidden style="display:grid;gap:10px">
+    <div class="row"><label class="fl" style="flex:2 1 180px">${t('palika')}<select id="a-pal">${PALIKAS.map(p=>opt(p.id,L(p),'kmc')).join('')}</select></label><label class="fl" style="flex:1 1 80px">${t('ward')}<input id="a-w" type="number" min="1" max="33" value="1"></label></div>
+    <label class="fl">${t('committee')}<select id="a-c">${committeeOpts('kmc','p-kmc')}</select></label>
+    <label class="fl">${t('wantRole')}<select id="a-r">${['coordinator','secretary','treasurer','member','volunteer'].map(r=>opt(r,t('r_'+r),'member')).join('')}</select></label>
+    <label class="fl">${t('memNote')}<input id="a-note"></label>
+    <p class="note">${t('memInfo')}</p></div>
+   ${err}<button class="btn red">${t('tab_signup')}</button></form>`;
+   $$('input[name=at]',B).forEach(r=>r.onchange=()=>{$('#a-mem',B).hidden=$('input[name=at]:checked',B).value!=='member'});
+   $('#a-pal',B).onchange=e=>{$('#a-c',B).innerHTML=committeeOpts(e.target.value,'p-'+e.target.value)||`<option value="">—</option>`}}
+  $('[data-go]',B)?.addEventListener('click',e=>{e.preventDefault();show('signup')});
+  $('#af',B).onsubmit=async e=>{e.preventDefault();const btn=$('button.btn',e.target);btn.disabled=true;const E=s=>{$('#a-err',B).textContent=s;btn.disabled=false};
+   try{let r;
+    if(k==='login')r=await api('login',{username:$('#a-u',B).value,password:$('#a-p',B).value});
+    if(k==='pin')r=await api('login',{pin:$('#a-pin',B).value});
+    if(k==='signup'){const mem=$('input[name=at]:checked',B).value==='member';
+     r=await api('signup',{name:$('#a-n',B).value,username:$('#a-u',B).value,password:$('#a-p',B).value,phone:$('#a-ph',B).value,
+      member:mem?{palika:$('#a-pal',B).value,ward:+$('#a-w',B).value||1,cid:$('#a-c',B).value,mrole:$('#a-r',B).value,note:$('#a-note',B).value}:null})}
+    m.remove();await setSession(r);toast(t('welcome')+', '+esc(r.me.name));if(r.me.request?.status==='pending')toast(t('pendingNote'));
+   }catch(err){E(/^401/.test(err.message)?(k==='pin'?t('pinBad'):t('badLogin')):err.message.replace(/^\d+ /,'').replace(/^\{"error":"|"\}$/g,''))}};
+  ($('input',B)||{}).focus?.();
+ };
+ m.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)show(b.dataset.tab)});
+ show(tab);
+}
+async function refreshMe(){
+ if(!API||!TOKEN)return;
+ try{const r=await api('me');const old=ME;ME=r.me;const a=LS.get('auth');if(a){a.me=ME;LS.set('auth',a)}
+  const nr=['superadmin','lead'].includes(ME.role)?ME.role:'citizen';
+  if(nr!==ui.role||ME.palika!==(old?.palika)){if(old&&old.request?.status==='pending'&&ME.request?.status==='approved')toast('✅ '+t('approvedNote'));ui.role=nr;LEAD_PALIKA=ME.palika||'kmc';LAST=0;DB=emptyDB();await pull();chrome();go()}
+  else if(old?.request?.status==='pending'&&ME.request?.status==='rejected')toast(t('rejectedNote'));
+  if(ui.role==='superadmin'){const u=await api('users');const n=u.users.filter(x=>x.request?.status==='pending').length;if(pendCount>=0&&n>pendCount)toast('👤 '+t('newSignup'));pendCount=n;renderNav()}
+ }catch(e){if(!TOKEN){ME=null;ui.role='citizen';chrome();go()}}
+}
+function installHelp(){
+ const m=modal(`<div class="row" style="justify-content:space-between"><h2 style="font-size:24px">${t('installT')}</h2><button class="btn ghost sm" data-x>${t('close')}</button></div>
+  <h3 style="margin:16px 0 6px;font-size:17px">Android</h3><ol class="ins"><li>${t('inA1')}</li><li>${t('inA2')}</li><li>${t('inA3')}</li></ol>
+  <h3 style="margin:16px 0 6px;font-size:17px">iPhone / iPad</h3><ol class="ins"><li>${t('inI1')}</li><li>${t('inI2')}</li><li>${t('inI3')}</li></ol>
+  <p class="note" style="margin-top:14px">${t('inNote')}</p>`);
+}
+
+/* ---------- USERS & APPROVALS (Super Admin) ---------- */
+function renderUsers(el){
+ el.innerHTML=`<h2 class="pg">${t('users')}</h2><p class="sub">${t('usersLead')}</p><div id="uBox"><p class="note">…</p></div>`;
+ const draw=async()=>{
+  let users;try{users=(await api('users')).users}catch(e){$('#uBox').innerHTML=`<p class="note">${esc(e.message)}</p>`;return}
+  const pend=users.filter(u=>u.request?.status==='pending');pendCount=pend.length;renderNav();
+  const q=(ui.uq||'').toLowerCase();
+  const all=users.filter(u=>!q||(u.name+' '+u.id+' '+(u.phone||'')).toLowerCase().includes(q));
+  $('#uBox').innerHTML=`<div class="card"><h3>${t('pendingReq')} (${N(pend.length)})</h3>${pend.length?pend.map(u=>{const r=u.request;return`<div class="mod" style="grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--line);padding:12px 0">
+    <div><b>${esc(u.name)}</b> <span class="note">@${esc(u.id)}</span><br><span class="note">${t('wantRole')}: <b>${t('r_'+r.mrole)}</b> · ${esc(cName(r.cid)||L(PK[r.palika]))} · ${t('ward')} ${nd(r.ward)}</span>${r.note?`<br><span class="note">“${esc(r.note)}”</span>`:''}<br>${u.phone?`<a href="tel:+977${esc(u.phone)}" style="color:var(--brand)">${nd(u.phone)}</a>`:''}</div>
+    <div class="row" style="justify-content:flex-end"><select data-acc="${esc(u.id)}" aria-label="${t('access')}" style="width:auto">${opt('lead',t('ro_lead'),'lead')+opt('superadmin',t('ro_superadmin'),'')}</select><button class="btn sm" data-ap="${esc(u.id)}">${t('approve')}</button><button class="btn ghost sm" data-rj="${esc(u.id)}">${t('reject')}</button></div></div>`}).join(''):`<p class="note">${t('noPending')}</p>`}</div>
+   <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${t('allUsers')} (${N(users.length)})</h3><input id="uq" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(ui.uq||'')}" style="max-width:260px"></div>
+   <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>${t('name')}</th><th>${t('phone')}</th><th>${t('access')}</th><th>${t('palika')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${all.map(u=>`<tr><td><b>${esc(u.name)}</b><br><span class="note">@${esc(u.id)}</span>${u.request?.status==='pending'?` <span class="tag new">${t('pendingReq')}</span>`:''}</td><td>${u.phone?nd(u.phone):'—'}</td>
+    <td><select data-set="role" data-u="${esc(u.id)}" aria-label="${t('access')}">${['citizen','lead','superadmin'].map(r=>opt(r,t('ro_'+r),u.role)).join('')}</select></td>
+    <td><select data-set="palika" data-u="${esc(u.id)}" aria-label="${t('palika')}">${opt('','—',u.palika)+PALIKAS.map(p=>opt(p.id,palikaShort(p),u.palika)).join('')}</select></td>
+    <td><select data-set="status" data-u="${esc(u.id)}" aria-label="${t('status')}">${opt('active',t('status_active'),u.status)+opt('disabled',t('status_disabled'),u.status)}</select></td>
+    <td><button class="btn ghost sm" data-pw="${esc(u.id)}">${t('resetPw')}</button></td></tr>`).join('')}</tbody></table></div></div>`;
+  $('#uq').oninput=e=>{ui.uq=e.target.value;clearTimeout(draw.t);draw.t=setTimeout(async()=>{await draw();const i=$('#uq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)};
+ };
+ el.onclick=async e=>{const ap=e.target.closest('[data-ap]'),rj=e.target.closest('[data-rj]'),pw=e.target.closest('[data-pw]');
+  try{
+   if(ap){await api('users',{id:ap.dataset.ap,action:'approve',role:$(`[data-acc="${ap.dataset.ap}"]`).value});toast(t('approved'));LAST=0;await pull();draw()}
+   if(rj){await api('users',{id:rj.dataset.rj,action:'reject'});draw()}
+   if(pw){const m=modal(`<h2 style="font-size:22px;margin-bottom:10px">${t('resetPw')} · @${esc(pw.dataset.pw)}</h2><form style="display:grid;gap:10px"><label class="fl">${t('newPw')}<input id="np" type="password" autocomplete="new-password"></label><p class="note" id="np-err"></p><div class="row"><button class="btn">${t('save')}</button><button type="button" class="btn ghost" data-x>${t('close')}</button></div></form>`);
+    $('#np',m).focus();$('form',m).onsubmit=async ev=>{ev.preventDefault();try{await api('users',{id:pw.dataset.pw,action:'set',password:$('#np',m).value});toast(t('saved'));m.remove()}catch(err){$('#np-err',m).textContent=err.message}}}
+  }catch(err){toast('⚠ '+esc(err.message))}};
+ el.onchange=async e=>{const s=e.target.closest('[data-set]');if(!s)return;try{await api('users',{id:s.dataset.u,action:'set',[s.dataset.set]:s.value});toast(t('saved'))}catch(err){toast('⚠ '+esc(err.message))}};
+ draw();
+}
+
 /* ---------- live simulation (stands in for Supabase Realtime) ---------- */
 function tick(){
  if(!ui.live||API)return;
@@ -1033,10 +1172,10 @@ async function start(d){
  try{const h=await fetch('/api/health',{cache:'no-store'});const j=h.ok?await h.json():null;API=j?.app==='jana-sambad';if(API&&!j.ok)toast('⚠ '+esc(j.error||'server not ready'))}catch(e){API=false}
  if(API){
   DB=emptyDB();lang=LS.get('lang')||'ne';const th=LS.get('theme');if(th)R.dataset.theme=th;
-  const a=LS.get('auth');if(a&&a.exp>Date.now()){TOKEN=a.token;ui.role=a.role;LEAD_PALIKA=a.palika||'kmc'}else ui.role='citizen';
+  const a=LS.get('auth');if(a&&a.exp>Date.now()&&a.me&&a.token.split('|').length===5){TOKEN=a.token;ME=a.me;ui.role=['superadmin','lead'].includes(ME.role)?ME.role:'citizen';LEAD_PALIKA=ME.palika||'kmc'}else{LS.set('auth',null);ui.role='citizen'}
   ui.myHelp=Object.keys(LS.get('mykeys')||{});
   try{await pull();setNet(true)}catch(e){setNet(false);toast('⚠ '+esc(e.message))}
-  LOADED=true;
+  LOADED=true;refreshMe();
  }else{
   DB=d?.DB||seed();if(!DB.help){rnd=mulberry(77);seedExtra(DB)}if(d?.ui)Object.assign(ui,d.ui);if(d?.lang)lang=d.lang;if(d?.theme)R.dataset.theme=d.theme;
  }
@@ -1045,17 +1184,17 @@ async function start(d){
  $('#langBtn').onclick=()=>{lang=lang==='en'?'ne':'en';LS.set('lang',lang);chrome();go()};
  $('#themeBtn').onclick=()=>{R.dataset.theme=isDark()?'light':'dark';LS.set('theme',R.dataset.theme);chrome();go()};
  $('#roleSel').onchange=async e=>{const r=e.target.value;
-  if(API&&(r==='superadmin'||r==='lead')){if(!await login(r)){$('#roleSel').value=ui.role;return}}
-  else if(API){TOKEN='';LS.set('auth',null);ui.role=r;LAST=0;DB=emptyDB();await pull().catch(()=>{})}
-  else ui.role=r;
+  ui.role=r;
   chrome();go()};
+$('#acctBtn').onclick=()=>acctModal();
  $('#liveBtn').onclick=()=>{ui.live=!ui.live;chrome();if(API)setNet(true);snap()};
  setInterval(API?poll:tick,API?4000:5000);
  addEventListener('visibilitychange',()=>{if(API&&!document.hidden)poll()});
  // PWA: install button + offline service worker (only on the real site, not inside a preview frame)
  let deferred=null;
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').hidden=false;$('#installBtn').textContent=t('install')});
- $('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('#installBtn').hidden=true};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+ addEventListener('appinstalled',()=>{$('#installBtn').hidden=true;toast('✅ '+t('installed'))});
+ $('#installBtn').onclick=async()=>{if(!deferred){installHelp();return}deferred.prompt();const c=await deferred.userChoice.catch(()=>({}));deferred=null;if(c.outcome==='accepted')$('#installBtn').hidden=true};
  try{if('serviceWorker'in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 const h=window.claude?.hot;

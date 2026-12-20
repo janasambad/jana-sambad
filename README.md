@@ -52,10 +52,26 @@ docs/                full PostgreSQL/Supabase schema for a later, bigger version
 kmc Kathmandu Metro · kir Kirtipur · bnk Budhanilkantha · tok Tokha · chg Chandragiri · lmc Lalitpur Metro · gdw Godawari · bhr Bharatpur Metro · rtn Ratnanagar · pkr Pokhara Metro · anp Annapurna RM · mch Machhapuchchhre RM · brt Biratnagar Metro · sdh Sundarharaicha · btw Butwal · sdn Siddharthanagar · tlt Tilottama
 (To add more palikas, add rows to the `PALIKAS` list in `public/index.html`.)
 
+## Accounts (username + password)
+- Anyone can tap **Log in → Create account** on the phone.
+  - **Citizen / volunteer:** works immediately.
+  - **Committee member:** picks palika, committee and role; the account works as a citizen until the Super Admin approves it. Approval adds them to the committee and opens committee screens automatically (within ~30 seconds, no re-login).
+- Super Admin: **Users & approvals** page → Approve / Reject, change access (Citizen / Committee Lead / Super Admin), set palika, disable accounts, reset passwords.
+- `ADMIN_PIN` still works (tab **Admin PIN**) so you can never lock yourself out. Tip: create your own account, then make it Super Admin on the Users page.
+- Logged-in users can write **suggestion articles** from the phone (✎ button). Articles from non-staff wait for review; the admin opens them and taps Publish.
+
+## Real Android app (APK / Play Store) — optional
+The installable web app (PWA) is enough for most people. If you want an APK file to share or a Play Store listing:
+1. Go to **https://www.pwabuilder.com** → paste your app link → Start.
+2. **Package for stores → Android → Generate** → download the zip.
+3. The zip has an `.apk` (to install directly; phones must allow "Install unknown apps") and an `.aab` (for Google Play, needs a $25 developer account).
+4. The zip also has `assetlinks.json`. Put it in this repo at `public/.well-known/assetlinks.json` and commit, so the app opens full-screen without a browser bar.
+Keep the signing key file from that zip safe: you need it for every future update.
+
 ## Who can see what
 - **Public (no login):** can submit gunaso/sujab, send Help desk messages, register as donor/volunteer, read articles, search donors, react/comment. Committee member phone numbers are hidden from the public.
 - **Help desk privacy:** a citizen's phone keeps a secret key for each message, so only that phone (and staff) can read the conversation.
-- **Super Admin / Committee Lead:** everything else, after PIN login (session lasts 7 days).
+- **Super Admin / Committee Lead:** everything else, after login (session lasts 30 days; a disabled account is blocked immediately).
 
 ## Run on your computer (optional)
 ```
@@ -68,4 +84,4 @@ npx wrangler dev                    → http://localhost:8787
 - Photos are not uploaded to the server yet (only "photo attached" is saved). Next step: Cloudflare R2.
 - Push notifications / SMS to tagged members (next: Web Push + Sparrow/Aakash SMS).
 - Committee Leads currently receive data from all palikas from the server; the screens filter to their palika. Per-palika filtering on the server is the next hardening step.
-- PINs are shared per role/palika. For many users, move to personal phone-OTP login (see docs/supabase-schema-future.sql).
+- Forgotten passwords are reset by the Super Admin (no SMS/email reset yet).
