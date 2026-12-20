@@ -436,11 +436,11 @@ async function poll(){if(!ui.live||document.hidden)return;try{const c=await pull
 function setNet(ok){$('#liveTxt').textContent=ok?(ui.live?t('live'):t('paused')):t('offline');$('#liveBtn').classList.toggle('off',!ok||!ui.live)}
 function login(want){return new Promise(res=>{
  const m=document.createElement('div');m.className='modal';
- m.innerHTML=`<div role="dialog" aria-modal="true" style="max-width:380px"><h2 style="font-size:22px;margin-bottom:8px">${t('ro_'+want)}</h2><p class="note">${t('pinLead')}</p><form style="display:grid;gap:10px"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN" placeholder="PIN"><p class="note" id="pinErr" role="alert"></p><div class="row"><button class="btn">${t('login')}</button><button type="button" class="btn ghost" data-x>${t('close')}</button></div></form></div>`;
+ m.innerHTML=`<div role="dialog" aria-modal="true" style="max-width:380px"><h2 style="font-size:22px;margin-bottom:8px">${t('ro_'+want)}</h2><p class="note">${t('pinLead')}</p><form style="display:grid;gap:10px"><input id="pin" type="password" inputmode="numeric" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-label="PIN" placeholder="PIN"><p class="note" id="pinErr" role="alert"></p><div class="row"><button class="btn">${t('login')}</button><button type="button" class="btn ghost" data-x>${t('close')}</button></div></form></div>`;
  document.body.append(m);$('#pin',m).focus();
  const done=v=>{m.remove();res(v)};
  $('[data-x]',m).onclick=()=>done(false);
- $('form',m).onsubmit=async e=>{e.preventDefault();try{const r=await api('login',{pin:$('#pin',m).value});TOKEN=r.token;LS.set('auth',{token:r.token,role:r.role,palika:r.palika,exp:r.exp});ui.role=r.role;LEAD_PALIKA=r.palika||'kmc';LAST=0;DB=emptyDB();await pull();done(true)}catch(err){$('#pinErr',m).textContent=t('pinBad')}};
+ $('form',m).onsubmit=async e=>{e.preventDefault();try{const r=await api('login',{pin:$('#pin',m).value});TOKEN=r.token;LS.set('auth',{token:r.token,role:r.role,palika:r.palika,exp:r.exp});ui.role=r.role;LEAD_PALIKA=r.palika||'kmc';LAST=0;DB=emptyDB();await pull();done(true)}catch(err){$('#pinErr',m).textContent=/^401/.test(err.message)?t('pinBad'):'⚠ '+err.message}};
 })}
 function seed(){
  rnd=mulberry(20261220);
