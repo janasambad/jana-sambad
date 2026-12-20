@@ -9,7 +9,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "jana-sambad-db"
-database_id = "PASTE-YOUR-D1-DATABASE-ID-HERE"
+database_id = "2d1e0083-9dad-4d12-885f-e186e66407f2"
 migrations_dir = "migrations"
 
 [observability]
